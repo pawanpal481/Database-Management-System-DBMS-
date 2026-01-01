@@ -1,0 +1,1891 @@
+                                                                                 EXPERIMENT – 1
+
+1. AIM-INTRODUCTION TO MySQL. An exercise on Data Types in MySQL & Data Definition Language (DDL)Commands.
+
+Problem Statement: An organization wants to design a database system to maintain records of its
+ salesmen, customers, and orders.
+
+2. TOOLS / APPARATUS- MySQL
+
+3. STANDARD PROCEDURES-
+
+Analyze the problem- create the database,
+ define tables with appropriate data types and constraints using
+DDL commands, execute them, and verify the table structures.
+
+4. PROGRAM / COMMANDS & OUTPUT
+
+(a) SALESMEN Table
+
+CREATE TABLE SALESMEN (
+sid VARCHAR(5) PRIMARY KEY NOT NULL,
+sname VARCHAR(10) NOT NULL,
+city VARCHAR(15) NOT NULL,
+salary INT(5) NOT NULL,
+product VARCHAR(20) NOT NULL,
+tgttoget INT(4) NOT NULL,
+comm INT(6) NOT NULL
+);
+
+Output – SALESMEN Table Structure:
+
+mysql> describe salesmen;
+
++----------+-------------+------+-----+---------+-------+
+| Field   | Type  |      Null  | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| sid     | varchar(5)  | NO |    PRI    | NULL | |
+| sname   | varchar(10) | NO  | | NULL | |
+| city    | varchar(15) | NO  | | NULL | |
+| salary  | int(5)      | NO  | | NULL | |
+| product | varchar(20) |  NO | | NULL | |
+| tgttoget| int(4)         NO | | NULL | |
+| comm    | int(6)      | NO  | | NULL | |
++----------+-------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+(b) CUSTOMERS Table
+
+CREATE TABLE CUSTOMERS (
+cid VARCHAR(5) PRIMARY KEY NOT NULL,
+cname VARCHAR(20) NOT NULL,
+city VARCHAR(15) NOT NULL,
+state VARCHAR(15) NOT NULL,
+pincode INT(8) NOT NULL,
+product VARCHAR(20) NOT NULL,
+class CHAR(1) DEFAULT 'A' NOT NULL
+);
+
+Output – CUSTOMERS Table Structure:
+mysql> describe customers;
++---------+-------------+------+-----+---------+-------+
+| Field   |  Type |      Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| cid     |  varchar(5)  | NO | PRI | NULL | |
+| cname   |  varchar(20) | YES |    | NULL | |
+| city    |  varchar(20) | YES |    | NULL | |
+| state |   varchar(15)  | YES |    | NULL | |
+| pincode | int          | YES |    | NULL | |
+| product |  varchar(20) | YES |    | NULL | |
+| class   |   char(1)    | YES |    | A | |
++---------+-------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+(c) ORDERS Table
+
+CREATE TABLE ORDERS (
+oid VARCHAR(5) PRIMARY KEY NOT NULL,
+cid VARCHAR(5),
+sid VARCHAR(5),
+product VARCHAR(20) NOT NULL,
+qty INT(5) NOT NULL,
+odate TEXT NOT NULL,
+o_amt INT,
+FOREIGN KEY (cid) REFERENCES CUSTOMERS(cid),
+FOREIGN KEY (sid) REFERENCES SALESMEN(sid),
+CHECK (o_amt >= 0)
+);
+
+Output – ORDERS Table Structure:
+mysql> describe orders;
++--------+-------------+------+-----+---------+-------+
+| Field  |   Type |    Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| oid    | varchar(5)  | NO | PRI  | NULL | |
+| cid    | varchar(5)  | YES| MUL | NULL | |
+| sid    | varchar(5)  | YES| MUL | NULL | |
+| product| varchar(20) | NO |      | NULL | |
+| qty    | int(5)      | NO |      | NULL | |
+| odate  | text        | NO |      | NULL | |
+| o_amt  | int         | YES|     | NULL | |
++--------+-------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+3
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                  EXPERIMENT – 2
+
+
+AIM: Exercise on Data Manipulation Language (DML) and Transaction Control Commands.
+Insert Records into Tables
+
+(a) SALESMEN Table
+
+INSERT INTO SALESMEN (sid, sname, city, salary, product, tgttoget, comm) VALUES
+('S101', 'Ajay', 'Ahmedabad', 1200, 'Patel', NULL, NULL),
+('S102', 'Chintan', 'Baroda', 1500, 'Shah', NULL, NULL),
+('S103', 'Vinay', 'Pune', 1200, 'Mehra', NULL, NULL),
+('S104', 'Jay', 'Surat', 800, 'Pandey', NULL, NULL),
+('S105', 'Jimit', 'Mumbai', 300, 'Dave', NULL, NULL),
+('S106', 'Manan', 'Ahmedabad', 1200, 'Gandhi', NULL, NULL);
+
+Output – SALESMEN Table:
+ 
+| SID | SNAME   | CITY      | SALARY| PRODUCT|
+| S101 | Ajay   | Ahmedabad | 1200 | Patel    |
+| S102 | Chintan| Baroda    | 1500 | Shah     |
+| S103 | Vinay  | Pune      | 1200 | Mehra    |
+| S104 | Jay    | Surat     | 800  | Pandey   |
+| S105 | Jimit  | Mumbai    | 300  | Dave     |
+| S106 | Manan  | Ahmedabad | 1200 | Gandh    |
+
+
+INSERT INTO CUSTOMERS (cid, cname, city, state, pincode, product, class) VALUES
+('C301', 'Nirav Patel', 'Nadiad', 'B', NULL, NULL, 'A'),
+('C302', 'Kiran Dev', 'Delhi', 'A', NULL, NULL, 'A'),
+('C303', 'Sapan Shah', 'Bangalore', 'B', NULL, NULL, 'B'),
+('C304', 'Saurabh Mehta', 'Baroda', 'C', NULL, NULL, 'C'),
+('C305', 'Smriti Mishra', 'Ahmedabad', 'B', NULL, NULL, 'B'),
+('C306', 'Harshal Panday', 'Mumbai', 'A', NULL, NULL, 'A'),
+('C307', 'Sunil Gandhi', 'Baroda', 'B', NULL, NULL, 'B'),
+('C308', 'Bimal Thakkar', 'Surat', 'B', NULL, NULL, 'B');
+
+Output – CUSTOMERS Table:
+
+| CID  | CNAME          | CITY      | STATE | CLASS |
+|------|----------------|-----------|-------|-------|
+| C301 | Nirav Patel   | Nadiad     | B | A |
+| C302 | Kiran Dev     | Delhi       A | A |
+| C303 | Sapan Shah    | Bangalore  | B | B |
+| C304 | Saurabh Mehta | Baroda     | C | C |
+| C305 |Smriti Mishra  | Ahmedabad  | B | B |
+| C306 | Harshal Panday| Mumbai    | A | A |
+| C307 | Sunil Gandhi  |Baroda      | B | B |
+| C308 | Bimal Thakkar | Surat     | B | B |
+
+(c) ORDERS Table
+
+INSERT INTO ORDERS (oid, cid, sid, product, qty, odate, o_amt) VALUES
+('O501', 'C302', 'S102', NULL, 10, '02-JAN-09', 700000),
+('O502', 'C301', 'S105', NULL, 21, '21-JAN-09', NULL),
+('O503', 'C308', 'S103', NULL, 10000, NULL, NULL),
+('O504', 'C306', 'S104', NULL, 23, '10-FEB-09', 250000),
+('O505', 'C306', 'S102', NULL, 31, '14-FEB-09', 400000),
+('O506', 'C303', 'S101', NULL, 88, '29-MAR-09', 100000),
+('O507', 'C304', 'S105', NULL, 12, '15-APR-09', 90000.50),
+('O508', 'C306', 'S101', NULL, 60, '24-JUN-09', 7500.75),
+('O509', 'C302', 'S102', NULL, 35, '27-SEP-09', 900000),
+('O510', 'C307', 'S102', NULL, 24, NULL, NULL),
+('O511', 'C303', 'S104', NULL, 50, '31-DEC-09', 15000);
+
+Output – ORDERS Table:
+
+| OID | CID | SID | QTY     | ODATE | O_AMT |
+|-----|------|------|-------|------------|-----------|
+| O501 | C302 | S102 | 10 | 02-JAN-09 | 700000 |
+ | O502 | C301| S105 | 21 | 21-JAN-09 | NULL |
+| O503 | C308 | S103 | 10000 | NULL | NULL |
+| O504 | C306 | S104 | 23| 10-FEB-09 | 250000 |
+| O505 | C306 | S102 | 31 | 14-FEB-09 | 400000 |
+| O506 | C303 | S101 | 88 | 29-MAR-09 | 100000 |
+| O507 | C304 | S105 | 12 | 15-APR-09 | 90000.50 |
+| O508 | C306 | S101 | 60 | 24-JUN-09 | 7500.75 |
+| O509 | C302 | S102 | 35 | 27-SEP-09 | 900000 |
+| O510 | C307 | S102 | 24 | NULL |NULL |
+| O511 | C303 | S104 | 50 | 31-DEC-09 | 15000 |
+
+
+
+
+
+
+
+                                                                       EXPEREMENT- 03
+
+ 
+
+
+AIM: EXERCISE ON TYPES OF DATA CONSTRAINTS.
+
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| bankdb             |
+| company_data       |
+| cp_dataa           |
+| information_schema |
+| mysql              |
+| performance_schema |
+| redbus             |
+| sakila             |
+| school             |
+| sys                |
+| world              |
++--------------------+
+11 rows in set (0.03 sec)
+
+mysql> use company_data;
+Database changed
+mysql> show tables;
++------------------------+
+| Tables_in_company_data |
++------------------------+
+| customers              |
+| orders                 |
+| salesmen               |
++------------------------+
+3 rows in set (0.01 sec)
+
+mysql> select * from customers;
++------+----------------+-----------+-------+---------+---------+-------+
+| cid  | cname          | city      | state | pincode | product | class |
++------+----------------+-----------+-------+---------+---------+-------+
+| c301 | Nirav Patel    | Nadiad    | NULL  |    NULL | NULL    | B     |
+| c302 | Kiran Dev      | Delhi     | NULL  |    NULL | NULL    | A     |
+| c303 | Sapan Shah     | Bangalore | NULL  |    NULL | NULL    | B     |
+| c304 | Saurabh Mehta  | Baroda    | NULL  |    NULL | NULL    | C     |
+| c305 | Smriti Mishra  | Ahmedabad | NULL  |    NULL | NULL    | B     |
+| c306 | Harshal Pandey | Mumbai    | NULL  |    NULL | NULL    | A     |
+| c307 | Sunil Gandhi   | Baroda    | NULL  |    NULL | NULL    | B     |
+| c308 | Bimal Thakkar  | Surat     | NULL  |    NULL | NULL    | C     |
++------+----------------+-----------+-------+---------+---------+-------+
+8 rows in set (0.00 sec)
+
+mysql> select * from orders;
++------+------+------+---------+------+------------+-----------+
+| oid  | cid  | sid  | product | qty  | odate      | o_amt     |
++------+------+------+---------+------+------------+-----------+
+| o501 | c302 | s102 | NULL    |   10 | 2009-01-02 | 770000.00 |
+| o502 | c301 | s105 | NULL    |    5 | 2009-01-21 |  16500.00 |
+| o503 | c308 | s103 | NULL    |   23 | 2009-02-10 | 275000.00 |
+| o504 | c306 | s104 | NULL    |   31 | 2009-02-14 | 435000.00 |
+| o505 | c306 | s102 | NULL    |   88 | 2009-03-29 | 105000.00 |
+| o506 | c303 | s101 | NULL    |   12 | 2009-04-15 |  99000.55 |
+| o507 | c304 | s105 | NULL    |   60 | 2009-06-24 |   8250.83 |
+| o508 | c306 | s101 | NULL    |   35 | 2009-09-27 | 985000.00 |
+| o509 | c302 | s102 | NULL    |   76 | 2009-12-21 | 225500.00 |
+| o510 | c307 | s102 | NULL    |   24 | 2009-12-30 |  30580.00 |
+| o511 | c303 | s104 | NULL    |   50 | 2009-12-31 |   1650.00 |
++------+------+------+---------+------+------------+-----------+
+11 rows in set (0.00 sec)
+
+mysql> select * from salesmen;
++------+--------------+-----------+--------+---------+----------+------+
+| sid  | sname        | city      | salary | product | tgttoget | comm |
++------+--------------+-----------+--------+---------+----------+------+
+| s101 | Ajay Patel   | Ahmedabad |   NULL | NULL    |     NULL | 1200 |
+| s102 | Chintan Shah | Baroda    |   NULL | NULL    |     NULL | 1500 |
+| s103 | Vinay Mehra  | Pune      |   NULL | NULL    |     NULL | 1200 |
+| s104 | Jay Pandey   | Surat     |   NULL | NULL    |     NULL |  800 |
+| s105 | Jimit Dave   | Mumbai    |   NULL | NULL    |     NULL |  300 |
+| s106 | Manan Gandhi | Ahmedabad |   NULL | NULL    |     NULL | 1200 |
++------+--------------+-----------+--------+---------+----------+------+
+6 rows in set (0.00 sec)
+
+Que.1-> Find out the name of all the salesmen having 'a' as the second letter in their names.
+
+mysql> SELECT sname
+     FROM salesmen
+    WHERE sname LIKE '_a%';
++--------------+
+| sname        |
++--------------+
+| Jay Pandey   |
+| Manan Gandhi |
++--------------+
+2 rows in set (0.00 sec)
+
+Que.2-> List all the information ofustomers whosestate containsnull value.
+
+MySQL > SELECT *
+     FROM customers
+     WHERE state IS NULL;
++------+----------------+-----------+-------+---------+---------+-------+
+| cid  | cname          | city      | state | pincode | product | class |
++------+----------------+-----------+-------+---------+---------+-------+
+| c301 | Nirav Patel    | Nadiad    | NULL  |    NULL | NULL    | B     |
+| c302 | Kiran Dev      | Delhi     | NULL  |    NULL | NULL    | A     |
+| c303 | Sapan Shah     | Bangalore | NULL  |    NULL | NULL    | B     |
+| c304 | Saurabh Mehta  | Baroda    | NULL  |    NULL | NULL    | C     |
+| c305 | Smriti Mishra  | Ahmedabad | NULL  |    NULL | NULL    | B     |
+| c306 | Harshal Pandey | Mumbai    | NULL  |    NULL | NULL    | A     |
+| c307 | Sunil Gandhi   | Baroda    | NULL  |    NULL | NULL    | B     |
+| c308 | Bimal Thakkar  | Surat     | NULL  |    NULL | NULL    | C     |
++------+----------------+-----------+-------+---------+---------+-------+
+8 rows in set (0.01 sec)
+
+Que.3->List all the information ofcustomers in descending order according to their name.
+
+MySQL > SELECT *
+     FROM customers
+     ORDER BY cname DESC;
++------+----------------+-----------+-------+---------+---------+-------+
+| cid  | cname          | city      | state | pincode | product | class |
++------+----------------+-----------+-------+---------+---------+-------+
+| c307 | Sunil Gandhi   | Baroda    | NULL  |    NULL | NULL    | B     |
+| c305 | Smriti Mishra  | Ahmedabad | NULL  |    NULL | NULL    | B     |
+| c304 | Saurabh Mehta  | Baroda    | NULL  |    NULL | NULL    | C     |
+| c303 | Sapan Shah     | Bangalore | NULL  |    NULL | NULL    | B     |
+| c301 | Nirav Patel    | Nadiad    | NULL  |    NULL | NULL    | B     |
+| c302 | Kiran Dev      | Delhi     | NULL  |    NULL | NULL    | A     |
+| c306 | Harshal Pandey | Mumbai    | NULL  |    NULL | NULL    | A     |
+| c308 | Bimal Thakkar  | Surat     | NULL  |    NULL | NULL    | C     |
++------+----------------+-----------+-------+---------+---------+-------+
+8 rows in set (0.00 sec)
+
+Que.4->Display the changeable value of O_AMT for existing Table using Update command.
+
+ MYSQL > SELECT *
+    SET o_amt = 15000
+     WHERE oid = 'o502';
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE orders
+    SET o_amt = o_amt * 1.10;
+Query OK, 11 rows affected, 1 warning (0.00 sec)
+Rows matched: 11  Changed: 11  Warnings: 1
+
+mysql> SELECT * FROM orders;
++------+------+------+---------+------+------------+-----------+
+| oid  | cid  | sid  | product | qty  | odate      | o_amt     |
++------+------+------+---------+------+------------+-----------+
+| o501 | c302 | s102 | NULL    |   10 | 2009-01-02 | 770000.00 |
+| o502 | c301 | s105 | NULL    |    5 | 2009-01-21 |  16500.00 |
+| o503 | c308 | s103 | NULL    |   23 | 2009-02-10 | 275000.00 |
+| o504 | c306 | s104 | NULL    |   31 | 2009-02-14 | 440000.00 |
+| o505 | c306 | s102 | NULL    |   88 | 2009-03-29 | 110000.00 |
+| o506 | c303 | s101 | NULL    |   12 | 2009-04-15 |  99000.55 |
+| o507 | c304 | s105 | NULL    |   60 | 2009-06-24 |   8250.83 |
+| o508 | c306 | s101 | NULL    |   35 | 2009-09-27 | 990000.00 |
+| o509 | c302 | s102 | NULL    |   76 | 2009-12-21 | 225500.00 |
+| o510 | c307 | s102 | NULL    |   24 | 2009-12-30 |  30580.00 |
+| o511 | c303 | s104 | NULL    |   50 | 2009-12-31 |   1650.00 |
++------+------+------+---------+------+------------+-----------+
+11 rows in set (0.00 sec)
+
+mysql> UPDATE orders
+    SET o_amt = o_amt - 5000
+     WHERE cid = 'c306';
+Query OK, 3 rows affected (0.00 sec)
+Rows matched: 3  Changed: 3  Warnings: 0
+
+mysql> SELECT * FROM orders;
++------+------+------+---------+------+------------+-----------+
+| oid  | cid  | sid  | product | qty  | odate      | o_amt     |
++------+------+------+---------+------+------------+-----------+
+| o501 | c302 | s102 | NULL    |   10 | 2009-01-02 | 770000.00 |
+| o502 | c301 | s105 | NULL    |    5 | 2009-01-21 |  16500.00 |
+| o503 | c308 | s103 | NULL    |   23 | 2009-02-10 | 275000.00 |
+| o504 | c306 | s104 | NULL    |   31 | 2009-02-14 | 435000.00 |
+| o505 | c306 | s102 | NULL    |   88 | 2009-03-29 | 105000.00 |
+| o506 | c303 | s101 | NULL    |   12 | 2009-04-15 |  99000.55 |
+| o507 | c304 | s105 | NULL    |   60 | 2009-06-24 |   8250.83 |
+| o508 | c306 | s101 | NULL    |   35 | 2009-09-27 | 985000.00 |
+| o509 | c302 | s102 | NULL    |   76 | 2009-12-21 | 225500.00 |
+| o510 | c307 | s102 | NULL    |   24 | 2009-12-30 |  30580.00 |
+| o511 | c303 | s104 | NULL    |   50 | 2009-12-31 |   1650.00 |
++------+------+------+---------+------+------------+-----------+
+11 rows in set (0.00 sec)
+
+Que.5->To Display the city who’ssname ends to 'a' in customers table.
+
+mysql> SELECT city
+     FROM customers
+     WHERE city LIKE '%a';
++--------+
+| city   |
++--------+
+| Baroda |
+| Baroda |
++--------+
+2 rows in set (0.00 sec)
+
+Que.6->List all the orders where date exist '02-JAN-09' and O AMT is maximum.
+
+mysql> SELECT *
+     FROM orders
+    WHERE odate = '2009-01-02'
+     AND o_amt = (
+         SELECT MAX(o_amt)
+          FROM orders
+          WHERE odate = '2009-01-02'
+      );
++------+------+------+---------+------+------------+-----------+
+| oid  | cid  | sid  | product | qty  | odate      | o_amt     |
++------+------+------+---------+------+------------+-----------+
+| o501 | c302 | s102 | NULL    |   10 | 2009-01-02 | 770000.00 |
++------+------+------+---------+------+------------+-----------+
+1 row in set (0.00 sec)
+
+Que.7->Display the length, average, maximum, minimum,ucase, lcase values for orders.
+
+mysql> SELECT oid, LENGTH(oid) AS length_of_oid
+     FROM orders;
++------+---------------+
+| oid  | length_of_oid |
++------+---------------+
+| o502 |             4 |
+| o501 |             4 |
+| o509 |             4 |
+| o506 |             4 |
+| o511 |             4 |
+| o507 |             4 |
+| o504 |             4 |
+| o505 |             4 |
+| o508 |             4 |
+| o510 |             4 |
+| o503 |             4 |
++------+---------------+
+11 rows in set (0.00 sec)
+
+mysql> SELECT
+       AVG(o_amt) AS avg_amount,
+       MAX(o_amt) AS max_amount,
+        MIN(o_amt) AS min_amount
+      FROM orders;
++---------------+------------+------------+
+| avg_amount    | max_amount | min_amount |
++---------------+------------+------------+
+| 268316.489091 |  985000.00 |    1650.00 |
++---------------+------------+------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT
+       oid,
+        UPPER(oid) AS ucase_oid,
+         LOWER(oid) AS lcase_oid
+     FROM orders;
++------+-----------+-----------+
+| oid  | ucase_oid | lcase_oid |
++------+-----------+-----------+
+| o502 | O502      | o502      |
+| o501 | O501      | o501      |
+| o509 | O509      | o509      |
+| o506 | O506      | o506      |
+| o511 | O511      | o511      |
+| o507 | O507      | o507      |
+| o504 | O504      | o504      |
+| o505 | O505      | o505      |
+| o508 | O508      | o508      |
+| o510 | O510      | o510      |
+| o503 | O503      | o503      |
++------+-----------+-----------+
+11 rows in set (0.00 sec)
+
+mysql> SELECT
+       AVG(o_amt) AS avg_amount,
+       MAX(o_amt) AS max_amount,
+        MIN(o_amt) AS min_amount
+      FROM orders;
++---------------+------------+------------+
+| avg_amount    | max_amount | min_amount |
++---------------+------------+------------+
+| 268316.489091 |  985000.00 |    1650.00 |
++---------------+------------+------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT
+        oid,
+        LENGTH(oid) AS length_oid,
+        UPPER(oid) AS ucase_oid,
+         LOWER(oid) AS lcase_oid
+       FROM orders;
++------+------------+-----------+-----------+
+| oid  | length_oid | ucase_oid | lcase_oid |
++------+------------+-----------+-----------+
+| o502 |          4 | O502      | o502      |
+| o501 |          4 | O501      | o501      |
+| o509 |          4 | O509      | o509      |
+| o506 |          4 | O506      | o506      |
+| o511 |          4 | O511      | o511      |
+| o507 |          4 | O507      | o507      |
+| o504 |          4 | O504      | o504      |
+| o505 |          4 | O505      | o505      |
+| o508 |          4 | O508      | o508      |
+| o510 |          4 | O510      | o510      |
+| o503 |          4 | O503      | o503      |
++------+------------+-----------+-----------+
+11 rows in set (0.00 sec)
+
+**Que.8->**Display the SNAME where alphabet Starts to V'and End to Y'.
+
+mysql> SELECT sname
+     FROM salesmen
+     WHERE sname LIKE 'V%Y';
+Empty set (0.00 sec)
+
+Que.9->Display the maximum and minimum ,average, total COMM in salesmen table.
+
+mysql> SELECT
+         MAX(comm)   AS max_commission,
+        MIN(comm)   AS min_commission,
+        AVG(comm)   AS avg_commission,
+        SUM(comm)   AS total_commission
+    FROM salesmen;
++----------------+----------------+----------------+------------------+
+| max_commission | min_commission | avg_commission | total_commission |
++----------------+----------------+----------------+------------------+
+|           1500 |            300 |      1033.3333 |             6200 |
++----------------+----------------+----------------+------------------+
+1 row in set (0.00 sec)
+
+Que.9-> Display the cid, sid where odate is 24-JUN-09 to31-DEC-09.
+
+mysql> SELECT cid, sid
+     FROM orders
+    WHERE odate BETWEEN '2009-06-24' AND '2009-12-31';
++------+------+
+| cid  | sid  |
++------+------+
+| c304 | s105 |
+| c306 | s101 |
+| c302 | s102 |
+| c307 | s102 |
+| c303 | s104 |
++------+------+
+5 rows in set (0.00 sec)
+
+**Que.10->**Display the qty in orders where maximum qty consider for OID.
+
+mysql> SELECT qty
+    FROM orders
+     WHERE qty = (
+         SELECT MAX(qty)
+       FROM orders
+     );
++------+
+| qty  |
++------+
+|   88 |
++------+
+1 row in set (0.00 sec)
+
+
+
+
+
+
+
+                                                                             Experiment-04
+
+
+
+
+AIM: EXERCISE ON SINGLE &MULTIPLE TABLE JOIN AND USING
+NORMALIZATION.
+
+
+
+Que.1-> Display customer no, name, city and order amount in existing tables.
+ 
+ 
+
+ SELECT
+    c.cid AS Customer_No,
+    c.cname AS Customer_Name,
+    c.city AS City,
+    o.o_amt AS Order_Amount
+FROM
+    customers c
+JOIN
+    orders o
+ON
+    c.cid = o.cid;
+
+ 
+
+OUTPUT->
+
+  | Customer_No | Customer_Name  | City      | Order_Amount |
+| ----------- | -------------- | --------- | ------------ |
+| c302        | Kiran Dev      | Delhi     | 770000.00    |
+| c301        | Nirav Patel    | Nadiad    | 16500.00     |
+| c308        | Bimal Thakkar  | Surat     | 275000.00    |
+| c306        | Harshal Pandey | Mumbai    | 435000.00    |
+| c306        | Harshal Pandey | Mumbai    | 105000.00    |
+| c303        | Sapan Shah     | Bangalore | 99000.55     |
+| c304        | Saurabh Mehta  | Baroda    | 8250.83      |
+| c306        | Harshal Pandey | Mumbai    | 985000.00    |
+| c302        | Kiran Dev      | Delhi     | 225500.00    |
+| c307        | Sunil Gandhi   | Baroda    | 30580.00     |
+| c303        | Sapan Shah     | Bangalore | 1650.00      |
+
+
+Que.2-> Display salesman details with their order details.
+
+
+SELECT
+    s.sid AS Salesman_ID,
+    s.sname AS Salesman_Name,
+    s.city AS Salesman_City,
+    o.oid AS Order_ID,
+    o.o_amt AS Order_Amount
+FROM
+    salesmen s
+JOIN
+    orders o
+ON
+    s.sid = o.sid;
+ 
+
+
+OUTPUT->
+
+| Salesman_ID | Salesman_Name | Salesman_City | Order_ID | Order_Amount |
+| ----------- | ------------- | ------------- | -------- | ------------ |
+| s102        | Chintan Shah  | Baroda        | o501     | 770000.00    |
+| s105        | Jimit Dave    | Mumbai        | o502     | 16500.00     |
+| s103        | Vinay Mehra   | Pune          | o503     | 275000.00    |
+| s104        | Jay Pandey    | Surat         | o504     | 435000.00    |
+| s102        | Chintan Shah  | Baroda        | o505     | 105000.00    |
+| s101        | Ajay Patel    | Ahmedabad     | o506     | 99000.55     |
+| s105        | Jimit Dave    | Mumbai        | o507     | 8250.83      |
+| s101        | Ajay Patel    | Ahmedabad     | o508     | 985000.00    |
+| s102        | Chintan Shah  | Baroda        | o509     | 225500.00    |
+| s102        | Chintan Shah  | Baroda        | o510     | 30580.00     |
+| s104        | Jay Pandey    | Surat         | o511     | 1650.00      |
+
+
+
+
+Que.3-> Display customer information of salesman S103 and S106.
+
+
+ 
+   SELECT
+    c.cid, c.cname, c.city, c.class, o.sid
+FROM
+    customers c
+JOIN
+    orders o ON c.cid = o.cid
+WHERE
+    o.sid IN ('s103', 's106');
+
+  OUTPUT-<
+ 
+   | CID  | CNAME         | CITY  | CLASS | SID  |
+| ---- | ------------- | ----- | ----- | ---- |
+| c308 | Bimal Thakkar | Surat | B     | s103 |
+
+
+
+Que.4-> List the salesmen details along with customer names associated with them.
+
+
+  SELECT
+    s.sid, s.sname, s.city AS Salesman_City,
+    c.cname AS Customer_Name, c.city AS Customer_City
+FROM
+    salesmen s
+JOIN
+    orders o ON s.sid = o.sid
+JOIN
+    customers c ON c.cid = o.cid;
+
+OUTPUT->
+ 
+ | SID  | SNAME        | Salesman_City | Customer_Name  | Customer_City |
+| ---- | ------------ | ------------- | -------------- | ------------- |
+| s102 | Chintan Shah | Baroda        | Kiran Dev      | Delhi         |
+| s105 | Jimit Dave   | Mumbai        | Nirav Patel    | Nadiad        |
+| s103 | Vinay Mehra  | Pune          | Bimal Thakkar  | Surat         |
+| s104 | Jay Pandey   | Surat         | Harshal Pandey | Mumbai        |
+| s102 | Chintan Shah | Baroda        | Harshal Pandey | Mumbai        |
+| s101 | Ajay Patel   | Ahmedabad     | Sapan Shah     | Bangalore     |
+| s105 | Jimit Dave   | Mumbai        | Saurabh Mehta  | Baroda        |
+| s101 | Ajay Patel   | Ahmedabad     | Harshal Pandey | Mumbai        |
+| s102 | Chintan Shah | Baroda        | Kiran Dev      | Delhi         |
+| s102 | Chintan Shah | Baroda        | Sunil Gandhi   | Baroda        |
+| s104 | Jay Pandey   | Surat         | Sapan Shah     | Bangalore     |
+
+
+
+Que.5-> Find the list of customer name, cid, city, sid having highest order amount.
+
+
+ SELECT
+    c.cname, c.cid, c.city, o.sid, o.o_amt
+FROM
+    customers c
+JOIN
+    orders o ON c.cid = o.cid
+WHERE
+    o.o_amt = (SELECT MAX(o_amt) FROM orders);
+
+
+  OUTPUT->
+
+  | CNAME          | CID  | CITY   | SID  | O_AMT     |
+| -------------- | ---- | ------ | ---- | --------- |
+| Harshal Pandey | c306 | Mumbai | s101 | 985000.00 |
+
+
+
+Que.6-> Display the salesmen's city who observed a class 'A'.
+
+ 
+ SELECT DISTINCT s.city AS Salesman_City
+FROM
+    salesmen s
+JOIN
+    orders o ON s.sid = o.sid
+JOIN
+    customers c ON c.cid = o.cid
+WHERE
+    c.class = 'A';
+
+
+OUTPUT->
+
+
+ | Salesman _City |
+| ------------- |
+| Surat         |
+| Baroda        |
+| Ahmedabad     |
+
+
+
+Que.7-> Display name of salesman who took class 'A' orders with max O_AMT in city Surat.
+ 
+
+  SELECT
+    s.sname, s.city, MAX(o.o_amt) AS Max_Order
+FROM
+    salesmen s
+JOIN
+    orders o ON s.sid = o.sid
+JOIN
+    customers c ON c.cid = o.cid
+WHERE
+    c.class = 'A' AND s.city = 'Surat'
+GROUP BY
+    s.sname, s.city;
+
+
+OUTPUT->
+
+  | SNAME      | CITY  | Max_Order |
+| ---------- | ----- | --------- |
+| Jay Pandey | Surat | 435000.00 |
+
+
+ 
+Que.8-> Find out list of city, odate, cname, comm.
+
+   SELECT
+    s.city AS Salesman_City,
+    o.odate,
+    c.cname,
+    s.comm
+FROM
+    salesmen s
+JOIN
+    orders o ON s.sid = o.sid
+JOIN
+    customers c ON c.cid = o.cid;
+
+
+ OUTPUT->
+
+  | Salesman_City | ODATE      | CNAME          | COMM |
+| ------------- | ---------- | -------------- | ---- |
+| Baroda        | 2009-01-02 | Kiran Dev      | 1500 |
+| Mumbai        | 2009-01-21 | Nirav Patel    | 300  |
+| Pune          | 2009-02-10 | Bimal Thakkar  | 1200 |
+| Surat         | 2009-02-14 | Harshal Pandey | 800  |
+| Baroda        | 2009-03-29 | Harshal Pandey | 1500 |
+| Ahmedabad     | 2009-04-15 | Sapan Shah     | 1200 |
+| Mumbai        | 2009-06-24 | Saurabh Mehta  | 300  |
+| Ahmedabad     | 2009-09-27 | Harshal Pandey | 1200 |
+| Baroda        | 2009-12-21 | Kiran Dev      | 1500 |
+| Baroda        | 2009-12-30 | Sunil Gandhi   | 1500 |
+| Surat         | 2009-12-31 | Sapan Shah     | 800  |
+
+
+Que.9-> Display odate, city, sid, comm in ascending order.
+
+ SELECT
+    o.odate, s.city, s.sid, s.comm
+FROM
+    orders o
+JOIN
+    salesmen s ON o.sid = s.sid
+ORDER BY
+    o.odate ASC;
+
+OUTPUT->
+ 
+| ODATE      | CITY      | SID  | COMM |
+| ---------- | --------- | ---- | ---- |
+| 2009-01-02 | Baroda    | s102 | 1500 |
+| 2009-01-21 | Mumbai    | s105 | 300  |
+| 2009-02-10 | Pune      | s103 | 1200 |
+| 2009-02-14 | Surat     | s104 | 800  |
+| 2009-03-29 | Baroda    | s102 | 1500 |
+| 2009-04-15 | Ahmedabad | s101 | 1200 |
+| 2009-06-24 | Mumbai    | s105 | 300  |
+| 2009-09-27 | Ahmedabad | s101 | 1200 |
+| 2009-12-21 | Baroda    | s102 | 1500 |
+| 2009-12-30 | Baroda    | s102 | 1500 |
+| 2009-12-31 | Surat     | s104 | 800  |
+
+ 
+Que.10-> Find customer id, name, and order id with their respective salesman.
+
+
+ SELECT
+    c.cid, c.cname, o.oid, s.sname AS Salesman_Name
+FROM
+    customers c
+JOIN
+    orders o ON c.cid = o.cid
+JOIN
+    salesmen s ON s.sid = o.sid;
+ 
+OUTPUT->
+
+ | CID  | CNAME          | OID  | Salesman_Name |
+| ---- | -------------- | ---- | ------------- |
+| c302 | Kiran Dev      | o501 | Chintan Shah  |
+| c301 | Nirav Patel    | o502 | Jimit Dave    |
+| c308 | Bimal Thakkar  | o503 | Vinay Mehra   |
+| c306 | Harshal Pandey | o504 | Jay Pandey    |
+| c306 | Harshal Pandey | o505 | Chintan Shah  |
+| c303 | Sapan Shah     | o506 | Ajay Patel    |
+| c304 | Saurabh Mehta  | o507 | Jimit Dave    |
+| c306 | Harshal Pandey | o508 | Ajay Patel    |
+| c302 | Kiran Dev      | o509 | Chintan Shah  |
+| c307 | Sunil Gandhi   | o510 | Chintan Shah  |
+| c303 | Sapan Shah     | o511 | Jay Pandey    |
+
+
+
+
+
+
+
+ 
+
+
+
+
+                                                                                  EXPERIMENT -5
+
+
+
+
+ 
+ AIM: EXERCISE ON ORDER BY &GROUP BYCLAUSE AND DATAARITHMETIC.
+
+
+ Que.1-> Display each the s name, Sid, city of customer who's o_amt order/group by condition.
+
+ 
+       SELECT
+    s.sname,
+    s.sid,
+    s.city,
+    SUM(o.o_amt) AS total_order_amt
+FROM
+    salesmen s
+JOIN
+    orders o ON s.sid = o.sid
+GROUP BY
+    s.sname, s.sid, s.city;
+
+
+  OUTPUT->
+
+| SNAME        | SID  | CITY      | TOTAL_ORDER_AMT |
+| ------------ | ---- | --------- | --------------- |
+| Ajay Patel   | s101 | Ahmedabad | 1084000.55      |
+| Chintan Shah | s102 | Baroda    | 1131080.00      |
+| Vinay Mehra  | s103 | Pune      | 275000.00       |
+| Jay Pandey   | s104 | Surat     | 436650.00       |
+| Jimit Dave   | s105 | Mumbai    | 24750.83        |
+ 
+ 
+
+
+
+Que.2-> Display the average order amount of each salesman, class.
+
+ 
+
+  SELECT
+    c.class,
+    o.sid,
+    AVG(o.o_amt) AS average_order_amt
+FROM
+    customers c
+JOIN
+    orders o ON c.cid = o.cid
+GROUP BY
+    c.class, o.sid;
+
+ 
+ OUTPUT->
+
+| CLASS | SID  | AVERAGE_ORDER_AMT |
+| ----- | ---- | ----------------- |
+| A     | s102 | 333500.00         |
+| B     | s101 | 542000.27         |
+| B     | s103 | 275000.00         |
+| C     | s104 | 218325.00         |
+| B     | s105 | 12375.41          |
+
+
+
+
+Que.3-> Display total order amount for salesman and city should be ordered.
+
+
+   SELECT
+    s.sid,
+    s.city,
+    SUM(o.o_amt) AS total_amount
+FROM
+    salesmen s
+JOIN
+    orders o ON s.sid = o.sid
+GROUP BY
+    s.sid, s.city
+ORDER BY
+    s.city ASC;
+
+
+
+OUTPUT->
+
+| SID  | CITY      | TOTAL_AMOUNT |
+| ---- | --------- | ------------ |
+| s101 | Ahmedabad | 1084000.55   |
+| s102 | Baroda    | 1131080.00   |
+| s105 | Mumbai    | 24750.83     |
+| s103 | Pune      | 275000.00    |
+| s104 | Surat     | 436650.00    |
+
+
+
+Que.4-> Find the customer city of customer which order amount is maximum**.**
+
+
+
+SELECT
+    c.city,
+    o.o_amt
+FROM
+    customers c
+JOIN
+    orders o ON c.cid = o.cid
+WHERE
+    o.o_amt = (SELECT MAX(o_amt) FROM orders);
+
+
+  OUTPUT->
+
+
+| CITY   | O_AMT     |
+| ------ | --------- |
+| Mumbai | 985000.00 |
+
+
+
+
+Que.5-> In orders not display the duplicity in table.
+
+
+ 
+ 
+SELECT DISTINCT qty
+FROM orders;
+
+
+OUTPUT->
+
+| DISTINCT_QTY |
+| ------------ |
+| 10           |
+| 5            |
+| 23           |
+| 31           |
+| 88           |
+| 12           |
+| 60           |
+| 35           |
+| 76           |
+| 24           |
+| 50           |
+
+
+
+Que.6-> Display the system date in your system.
+
+
+SELECT CURRENT_DATE() AS system_date;
+
+
+OUTPUT->
+
+| SYSTEM_DATE |
+| ----------- |
+| 2025-10-19  |
+
+
+Que.7-> Show all customers with GROUP BY city clause.
+
+
+SELECT
+    city,
+    COUNT(*) AS total_customers
+FROM
+    customers
+GROUP BY
+    city;
+
+
+OUTPUT->
+
+
+| CITY      | TOTAL_CUSTOMERS |
+| --------- | --------------- |
+| Ahmedabad | 1               |
+| Baroda    | 2               |
+| Bangalore | 1               |
+| Delhi     | 1               |
+| Mumbai    | 1               |
+| Nadiad    | 1               |
+| Surat     | 1               |
+
+
+
+
+Que.8-> Display salesmen details order by sid and group by product.
+
+
+SELECT
+    sid,
+    sname,
+    city,
+    product,
+    comm
+FROM
+    salesmen
+GROUP BY
+    product, sid, sname, city, comm
+ORDER BY
+    sid ASC;
+
+
+OUTPUT->
+
+
+| SID  | SNAME        | CITY      | PRODUCT | COMM |
+| ---- | ------------ | --------- | ------- | ---- |
+| s101 | Ajay Patel   | Ahmedabad | Patel   | 1200 |
+| s102 | Chintan Shah | Baroda    | Shah    | 1500 |
+| s103 | Vinay Mehra  | Pune      | Mehra   | 1200 |
+| s104 | Jay Pandey   | Surat     | Pandey  | 800  |
+| s105 | Jimit Dave   | Mumbai    | Dave    | 300  |
+| s106 | Manan Gandhi | Ahmedabad | Gandhi  | 1200 |
+
+
+
+
+
+
+
+                                                                                  EXPERIMENT -6
+
+
+
+
+AIM: EXERCISE ON DIFFERENT FUNCTIONS (AGGREGATE, MATH AND STRING)
+
+
+ 
+   Que.1-> Count the total number of orders and average.
+
+ 
+ SELECT
+    COUNT(o_amt) AS Total_Orders,
+    AVG(o_amt) AS Average_Order_Amount
+FROM orders;
+
+OUTPUT->
+
+
+| TOTAL_ORDERS | AVERAGE_ORDER_AMOUNT |
+| ------------ | -------------------- |
+| 11           | 268316.48            |
+
+
+**Que.2->**Count the number of customers whose commission is greater that 500and not equal 7800.
+
+
+
+ SELECT
+    COUNT(*) AS Total_Customers
+FROM salesmen
+WHERE comm > 500 AND comm <> 7800;
+
+
+OUTPUT->
+
+| TOTAL_CUSTOMERS |
+| --------------- |
+| 5               |
+
+
+**Que.3->**Find the maximum order amount of each salesman.
+
+
+SELECT
+    sid,
+    MAX(o_amt) AS Max_Order_Amount
+FROM orders
+GROUP BY sid;
+ 
+
+OUTPUT->
+
+| SID  | MAX_ORDER_AMOUNT |
+| ---- | ---------------- |
+| s101 | 985000.00        |
+| s102 | 770000.00        |
+| s103 | 275000.00        |
+| s104 | 435000.00        |
+| s105 | 16500.00         |
+
+
+
+**Que.4->**Find out the orders whose order amount is more that 12000and also find the new order
+        amount as original order amount *5**.**
+
+
+
+SELECT
+    oid,
+    o_amt AS Original_Amount,
+    (o_amt * 5) AS New_Order_Amount
+FROM orders
+WHERE o_amt > 12000;
+
+
+OUTPUT->
+
+
+| OID  | ORIGINAL_AMOUNT | NEW_ORDER_AMOUNT |
+| ---- | --------------- | ---------------- |
+| o501 | 770000.00       | 3850000.00       |
+| o502 | 16500.00        | 82500.00         |
+| o503 | 275000.00       | 1375000.00       |
+| o504 | 435000.00       | 2175000.00       |
+| o505 | 105000.00       | 525000.00        |
+| o506 | 99000.55        | 495002.75        |
+| o508 | 985000.00       | 4925000.00       |
+| o509 | 225500.00       | 1127500.00       |
+| o510 | 30580.00        | 152900.00        |
+
+
+
+Que.5->Determine the length, minimum, average salary of salesman and rename the title as
+      "avg sal"and max_sal' respectively.
+
+
+
+SELECT
+    LENGTH(sname) AS Length,
+    MIN(salary) AS Min_Sal,
+    AVG(salary) AS Avg_Sal,
+    MAX(salary) AS Max_Sal
+FROM salesmen;
+
+
+OUTPUT->
+
+| LENGTH | MIN_SAL | AVG_SAL | MAX_SAL |
+| ------ | ------- | ------- | ------- |
+| 10     | 300     | 1033.33 | 1500    |
+
+
+
+Que.6-> Display the name of customer as MYNAME and o amt as TOTAL AMOUNT in
+           existing table
+
+
+SELECT
+    cname AS MYNAME,
+    o_amt AS TOTAL_AMOUNT
+FROM customers
+JOIN orders ON customers.cid = orders.cid;
+
+
+OUTPUT->
+
+| MYNAME         | TOTAL_AMOUNT |
+| -------------- | ------------ |
+| Nirav Patel    | 16500.00     |
+| Kiran Dev      | 770000.00    |
+| Sapan Shah     | 99000.55     |
+| Sapan Shah     | 1650.00      |
+| Saurabh Mehta  | 8250.83      |
+| Smriti Mishra  | NULL         |
+| Harshal Pandey | 435000.00    |
+| Harshal Pandey | 105000.00    |
+| Harshal Pandey | 985000.00    |
+| Sunil Gandhi   | 30580.00     |
+| Bimal Thakkar  | 275000.00    |
+
+
+
+
+
+
+
+                                                                              **EXPERIMENT -7**
+
+
+
+AIM: EXERCISE ON DIFFERENT TYPES OF SUB QUERIEs**.**
+
+
+Que->1. Display customer name which customer no is highest**.**
+
+SELECT cname
+FROM customers
+WHERE cid = (SELECT MAX(cid) FROM customers);
+
+
+OUTPut->
+
++------------------+
+| cname            |
++------------------+
+| Bimal Thakkar    |
++------------------+
+
+
+**Que->2.**Display customer name whose salesman staying in Ahmedabad and Surat.
+
+
+SELECT DISTINCT c.cname
+FROM customers c
+JOIN orders o ON c.cid = o.cid
+JOIN salesmen s ON o.sid = s.sid
+WHERE s.city IN ('Ahmedabad', 'Surat');
+
+
+OUTPUT->
+
++---------------------+
+| cname               |
++---------------------+
+| Sapan Shah          |
+| Harshal Panday      |
++---------------------+
+
+
+
+**Que->3.**Display order information for which order taken earliest and last.
+
+
+SELECT *
+FROM orders
+WHERE odate IN (
+  (SELECT MIN(odate) FROM orders),
+  (SELECT MAX(odate) FROM orders)
+);
+
+
+OUTPUT->
+
++------+-----+------+---------+------+------------+-----------+
+| oid  | cid | sid  | product | qty  | odate      | o_amt     |
++------+-----+------+---------+------+------------+-----------+
+| o501 | c302| s102 | NULL    |   10 | 2009-01-02 | 770000.00 |
+| o511 | c303| s104 | NULL    |   50 | 2009-12-31 |   1650.00 |
++------+-----+------+---------+------+------------+-----------+
+
+
+
+
+Que->4.Display the HIGHEST value for the amount of orders SQL.
+
+
+SELECT MAX(o_amt) AS highest_order_amount FROM orders;
+
+OUTPUT->
++----------------------+
+| highest_order_amount |
++----------------------+
+|            985000.00 |
++----------------------+
+
+
+
+Que->5.Display IInd highest order amount.
+
+SELECT MAX(o_amt) AS second_highest
+FROM orders
+WHERE o_amt < (SELECT MAX(o_amt) FROM orders);
+
+
+OUTPUT->
+
++----------------+
+| second_highest |
++----------------+
+|      770000.00 |
++----------------+
+
+**Que->6.**Display 3rd highest distinct order amount.
+
+
+SELECT MAX(o_amt) AS third_highest
+FROM orders
+WHERE o_amt < (
+  SELECT MAX(o_amt) FROM orders
+)
+AND o_amt < (
+  SELECT MAX(o_amt) FROM orders WHERE o_amt < (SELECT MAX(o_amt) FROM orders)
+);
+
+OUTPUT->
+
++---------------+
+| third_highest |
++---------------+
+|     435000.00 |
++---------------+
+
+
+**Que->7.**Write a query which uses the UNION.
+
+
+SELECT sname AS person_name, 'Salesman' AS role FROM salesmen
+UNION
+SELECT cname AS person_name, 'Customer' AS role FROM customers;
+
+
+OUTPUT->
+
++---------------------+----------+
+| person_name         | role     |
++---------------------+----------+
+| Ajay Patel          | Salesman |
+| Chintan Shah        | Salesman |
+| Vinay Mehra         | Salesman |
+| Jay Pandey          | Salesman |
+| Jimit Dave          | Salesman |
+| Manan Gandhi        | Salesman |
+| Nirav Patel         | Customer |
+| Kiran Dev           | Customer |
+| Sapan Shah          | Customer |
+| Saurabh Mehta       | Customer |
+| Smriti Mishra       | Customer |
+| Harshal Panday      | Customer |
+| Sunil Gandhi        | Customer |
+| Bimal Thakkar       | Customer |
++---------------------+----------+
+
+
+
+
+
+
+                                                                                  **EXPERIMENT – 8**
+
+AIM: EXERCISE USING TO PROCEDURE.
+
+
+
+Que->1.Createa table with customer's name, city, o _amt, sid in relation.
+
+
+
+
+CREATE TABLE cust_orders (
+  cust_name VARCHAR(30),
+  cust_city VARCHAR(20),
+  o_amt DECIMAL(12,2),
+  sid VARCHAR(5)
+);
+
+INSERT INTO cust_orders (cust_name, cust_city, o_amt, sid)
+SELECT c.cname, c.city, o.o_amt, o.sid
+FROM customers c
+JOIN orders o ON c.cid = o.cid;
+
+
+
+OUTPUT->
+
+
+Query OK, 11 rows affected (0.01 sec)
+Records: 11  Duplicates: 0  Warnings: 0
+
+
+
+SELECT * FROM cust_orders;
+
+
+OUTPUT->
+
++-------------------+--------------+-----------+------+
+| cust_name         | cust_city    | o_amt     | sid  |
++-------------------+--------------+-----------+------+
+| Kiran Dev         | Delhi        | 770000.00 | s102 |
+| Nirav Patel       | Nadiad       | 16500.00  | s105 |
+| Bimal Thakkar     | Surat        | 275000.00 | s103 |
+| Harshal Pandey    | Mumbai       | 435000.00 | s104 |
+| Harshal Pandey    | Mumbai       | 105000.00 | s102 |
+| Sapan Shah        | Bangalore    | 99000.55  | s101 |
+| Saurabh Mehta     | Baroda       | 8250.83   | s105 |
+| Harshal Pandey    | Mumbai       | 985000.00 | s101 |
+| Kiran Dev         | Delhi        | 225500.00 | s102 |
+| Sunil Gandhi      | Baroda       | 30580.00  | s102 |
+| Sapan Shah        | Bangalore    | 1650.00   | s104 |
++-------------------+--------------+-----------+------+
+11 rows in set (0.00 sec)
+
+
+
+
+
+**Que->2.**To create a procedure and call the earliest table in procedure condition.
+
+
+
+DELIMITER $$
+
+CREATE PROCEDURE insert_earliest_orders()
+BEGIN
+  DECLARE min_date DATE;
+  SELECT MIN(odate) INTO min_date FROM orders;
+
+  CREATE TABLE IF NOT EXISTS earliest_cust_orders (
+    cust_name VARCHAR(30),
+    cust_city VARCHAR(20),
+    o_amt DECIMAL(12,2),
+    sid VARCHAR(5)
+  );
+
+  TRUNCATE TABLE earliest_cust_orders;
+
+  INSERT INTO earliest_cust_orders (cust_name, cust_city, o_amt, sid)
+  SELECT c.cname, c.city, o.o_amt, o.sid
+  FROM customers c
+  JOIN orders o ON c.cid = o.cid
+  WHERE o.odate = min_date;
+END$$
+
+DELIMITER ;
+
+Call the procedure:
+
+CALL insert_earliest_orders();
+
+OUTPUT->
+
+Query OK, 0 rows affected (0.00 sec)
+
+Display the result table:
+
+SELECT * FROM earliest_cust_orders;
+
+OUTPUT->
++-----------+-----------+-----------+------+
+| cust_name | cust_city | o_amt     | sid  |
++-----------+-----------+-----------+------+
+| Kiran Dev | Delhi     | 770000.00 | s102 |
++-----------+-----------+-----------+------+
+1 row in set (0.00 sec)
+
+
+**Que->3.**In procedure using a functions as average, length,sum,count etc.
+
+
+DELIMITER $$
+
+CREATE PROCEDURE orders_aggregates()
+BEGIN
+  SELECT
+    AVG(o_amt)  AS avg_order_amount,
+    SUM(o_amt)  AS total_order_amount,
+    COUNT(*)    AS total_orders
+  FROM orders;
+
+  SELECT
+    AVG(CHAR_LENGTH(c.cname)) AS avg_customer_name_length
+  FROM customers c
+  JOIN orders o ON c.cid = o.cid;
+END$$
+
+DELIMITER ;
+
+Call the procedure:
+
+CALL orders_aggregates();
+
+
+Output->
+
+Result Set 1 — Aggregates on orders
+
++-------------------+--------------------+--------------+
+| avg_order_amount  | total_order_amount | total_orders |
++-------------------+--------------------+--------------+
+| 268316.489091     | 2951481.38         |           11 |
++-------------------+--------------------+--------------+
+1 row in set (0.00 sec)
+
+
+Result Set 2 — Average length of customer names
+
++-------------------------------+
+| avg_customer_name_length      |
++-------------------------------+
+| 11.818181818181818            |
++-------------------------------+
+1 row in set (0.00 sec)
+
+
+
+
+                                                                       EXPERIMENT -9
+
+
+AIM: EXERCISE INTRODUCTION TO VIEW.
+
+
+
+
+Que->1. Create a view which show sthe detail of salesman with his salary.
+        (Salesman Name, Salary).
+
+
+CREATE VIEW salesman_salary AS
+SELECT sname AS Salesman_Name, salary AS Salary
+FROM salesmen;
+
+
+OUTPUT-> Query OK, 0 rows affected (0.01 sec)
+
+
+To verify the view:
+
+
++----------------+--------+
+| Salesman_Name  | Salary |
++----------------+--------+
+| Ajay Patel     | 1200   |
+| Chintan Shah   | 1500   |
+| Vinay Mehra    | 1200   |
+| Jay Pandey     | 800    |
+| Jimit Dave     | 300    |
+| Manan Gandhi   | 1200   |
++----------------+--------+
+6 rows in set (0.00 sec)
+
+
+
+Que->2.Drop a view using cascade.
+
+DROP VIEW salesman_salary;
+
+OUTPUT->
+
+Query OK, 0 rows affected (0.00 sec)
+
+To verify the view :
+ 
+SHOW FULL TABLES WHERE TABLE_TYPE = 'VIEW';
+
+output-> Empty set (0.00 sec)
+
+
+
+                                                                     **EXPRIMENT-10**
+
+
+
+
+**AIM:**EXERCISE INTRODUCTION TO TRIGGER.
+
+Que->1.Create a table with order's oid, o amt in relation.
+
+
+CREATE TABLE order_amt (
+  oid       VARCHAR(5) PRIMARY KEY,
+  o_amt     DECIMAL(12,2),
+  total_amt DECIMAL(12,2)
+);
+
+OUTPUT->
+Query OK, 0 rows affected (0.02 sec)
+
+
+**Que->2.**Create a trigger using addition operation and display the o _amt as TOTAL_ AMOUNT in
+        table.
+
+
+DELIMITER $$
+
+CREATE TRIGGER trg_order_add
+BEFORE INSERT ON order_amt
+FOR EACH ROW
+BEGIN
+  SET NEW.total_amt = NEW.o_amt + 1000;
+END$$
+
+DELIMITER ;
+
+OUTPUT->
+Query OK, 0 rows affected (0.01 sec)
+
+Now insert some rows to see the trigger effect:
+
+INSERT INTO order_amt (oid, o_amt)
+VALUES
+  ('o501', 770000.00),
+  ('o502', 16500.00);
+
+Result-> Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+SELECT * FROM order_amt;
+
++------+----------+-----------+
+| oid  | o_amt    | total_amt |
++------+----------+-----------+
+| o501 | 770000.00| 771000.00 |
+| o502 |  16500.00|  17500.00 |
++------+----------+-----------+
+2 rows in set (0.00 sec)
+
+
+Que->3. Create a trigger using * Operation.
+
+total_amt = o_amt * 2
+
+DELIMITER $$
+
+CREATE TRIGGER trg_order_mul
+BEFORE UPDATE ON order_amt
+FOR EACH ROW
+BEGIN
+  SET NEW.total_amt = NEW.o_amt * 2;
+END$$
+
+DELIMITER ;
+
+OUTPUT-> Query OK, 0 rows affected (0.00 sec)
+
+
+
+Que->4. Update the trigger and change the each o amt in table.
+
+UPDATE order_amt
+SET o_amt = o_amt + 10000;
+
+OUTPUT->
+
+Query OK, 2 rows affected (0.01 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+Now check table again:
+
+SELECT * FROM order_amt;
+
++------+----------+-----------+
+| oid  | o_amt    | total_amt |
++------+----------+-----------+
+| o501 | 780000.00| 1560000.00|
+| o502 |  26500.00|   53000.00|
++------+----------+-----------+
+2 rows in set (0.00 sec)
+
+Que->5.Display the name of trigger, database, table name in trigger.
+
+
+SELECT
+  TRIGGER_NAME,
+  EVENT_OBJECT_SCHEMA AS database_name,
+  EVENT_OBJECT_TABLE  AS table_name,
+  ACTION_TIMING,
+  EVENT_MANIPULATION
+FROM information_schema.TRIGGERS
+WHERE EVENT_OBJECT_TABLE = 'order_amt';
+
+OUTPUT->
++--------------+---------------+------------+--------------+-------------------+
+| TRIGGER_NAME | database_name | table_name | ACTION_TIMING| EVENT_MANIPULATION|
++--------------+---------------+------------+--------------+-------------------+
+| trg_order_add| company_data  | order_amt  | BEFORE       | INSERT            |
+| trg_order_mul| company_data  | order_amt  | BEFORE       | UPDATE            |
++--------------+---------------+------------+--------------+-------------------+
+2 rows in set (0.00 sec)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
